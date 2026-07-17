@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerPilot | Student Career Navigator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+
+    <div class="loader" id="loader">
+        <div class="loader-logo">
+            <i class="fa-solid fa-compass"></i>
+        </div>
+
+        <h2>CareerPilot</h2>
+
+        <div class="loader-line">
+            <span></span>
+        </div>
+    </div>
+
+
+    <!-- Mobile Overlay -->
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-compass"></i>
+            </div>
+
+            <div>
+                <h2>CareerPilot</h2>
+                <span>Student Navigator</span>
+            </div>
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-item active" data-section="dashboard">
+                <i class="fa-solid fa-border-all"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-section="roadmaps">
+                <i class="fa-solid fa-route"></i>
+                <span>Career Roadmaps</span>
+            </button>
+
+            <button class="nav-item" data-section="planner">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Study Planner</span>
+            </button>
+
+            <button class="nav-item" data-section="skills">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Skill Gap</span>
+            </button>
+
+            <button class="nav-item" data-section="resume">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Resume Check</span>
+            </button>
+
+            <button class="nav-item" data-section="internships">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Internship Tracker</span>
+            </button>
+
+            <button class="nav-item" data-section="resources">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Resources</span>
+            </button>
+
+            <button class="nav-item" data-section="achievements">
+                <i class="fa-solid fa-trophy"></i>
+                <span>Achievements</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-card">
+            <div class="sidebar-card-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <h3>Keep moving forward</h3>
+            <p>Complete one small career task every day.</p>
+
+            <button onclick="openSection('planner')">
+                Plan Today
+            </button>
+        </div>
+
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">ST</div>
+
+            <div>
+                <strong>Student</strong>
+                <span>Career Explorer</span>
+            </div>
+
+            <i class="fa-solid fa-ellipsis"></i>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Area -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-button" id="menuButton">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <p class="page-label">CAREER COMMAND CENTER</p>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <div class="streak-pill">
+                    <i class="fa-solid fa-fire"></i>
+                    <span id="headerStreak">1 day streak</span>
+                </div>
+
+                <button class="icon-button" id="themeButton" title="Change theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button class="icon-button notification-button" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard -->
+
+        <section class="page-section active" id="dashboard">
+
+            <div class="welcome-banner">
+
+                <div class="welcome-content">
+                    <span class="welcome-tag">
+                        <i class="fa-solid fa-sparkles"></i>
+                        YOUR CAREER JOURNEY
+                    </span>
+
+                    <h2>Build the career you imagine.</h2>
+
+                    <p>
+                        Track your skills, prepare for placements, manage applications
+                        and discover the next best step in your career.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <button class="primary-button" onclick="openSection('roadmaps')">
+                            Explore Roadmaps
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <button class="secondary-button" onclick="openSection('skills')">
+                            Analyse My Skills
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="career-core">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <div class="floating-skill skill-one">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+
+                    <div class="floating-skill skill-two">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+
+                    <div class="floating-skill skill-three">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+
+                    <div class="floating-skill skill-four">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stats -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <span>Overall Progress</span>
+                        <h3 id="overallProgressNumber">0%</h3>
+                    </div>
+
+                    <div class="mini-progress">
+                        <span id="overallProgressBar"></span>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Tasks Completed</span>
+                        <h3 id="completedTasksNumber">0</h3>
+                    </div>
+
+                    <small>This week</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <div>
+                        <span>Applications</span>
+                        <h3 id="applicationCount">0</h3>
+                    </div>
+
+                    <small>Tracked applications</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+
+                    <div>
+                        <span>Badges Earned</span>
+                        <h3 id="badgeCount">0</h3>
+                    </div>
+
+                    <small>Keep progressing</small>
+
+                </article>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <!-- Focus Timer -->
+
+                <article class="dashboard-card focus-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-tag">FOCUS MODE</span>
+                            <h3>Daily Study Timer</h3>
+                        </div>
+
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+
+                    <div class="timer-circle">
+                        <svg viewBox="0 0 220 220">
+                            <circle class="timer-track" cx="110" cy="110" r="94"></circle>
+
+                            <circle class="timer-progress" id="timerProgress" cx="110" cy="110" r="94"></circle>
+                        </svg>
+
+                        <div class="timer-content">
+                            <strong id="timerDisplay">25:00</strong>
+                            <span>Focus session</span>
+                        </div>
+                    </div>
+
+
+                    <div class="timer-presets">
+                        <button class="timer-preset active" data-minutes="25">25 min</button>
+                        <button class="timer-preset" data-minutes="45">45 min</button>
+                        <button class="timer-preset" data-minutes="60">60 min</button>
+                    </div>
+
+
+                    <div class="timer-buttons">
+                        <button class="timer-start" id="timerStart">
+                            <i class="fa-solid fa-play"></i>
+                            Start Focus
+                        </button>
+
+                        <button class="timer-reset" id="timerReset">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- Today's Tasks -->
+
+                <article class="dashboard-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-tag">TODAY</span>
+                            <h3>Your Career Tasks</h3>
+                        </div>
+
+                        <button class="text-button" onclick="openSection('planner')">
+                            View planner
+                        </button>
+                    </div>
+
+
+                    <div class="today-task-list" id="todayTaskList"></div>
+
+                    <div class="empty-message" id="dashboardTaskEmpty">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                        <p>Add tasks from your study planner.</p>
+                    </div>
+
+                </article>
+
+
+                <!-- Career Progress -->
+
+                <article class="dashboard-card progress-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-tag">CAREER READINESS</span>
+                            <h3>Your Progress</h3>
+                        </div>
+                    </div>
+
+
+                    <div class="progress-ring-container">
+
+                        <div class="progress-ring" id="careerProgressRing">
+                            <div>
+                                <strong id="careerProgressText">0%</strong>
+                                <span>Ready</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-details">
+
+                            <div>
+                                <span>Resume</span>
+                                <strong id="resumeMiniScore">0%</strong>
+                            </div>
+
+                            <div>
+                                <span>Skills</span>
+                                <strong id="skillMiniScore">0%</strong>
+                            </div>
+
+                            <div>
+                                <span>Applications</span>
+                                <strong id="applicationMiniScore">0%</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Upcoming Deadlines -->
+
+                <article class="dashboard-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-tag">UPCOMING</span>
+                            <h3>Important Deadlines</h3>
+                        </div>
+
+                        <button class="text-button" onclick="openSection('internships')">
+                            Open tracker
+                        </button>
+                    </div>
+
+                    <div class="deadline-list" id="deadlineList"></div>
+
+                    <div class="empty-message" id="deadlineEmpty">
+                        <i class="fa-regular fa-calendar"></i>
+                        <p>No upcoming application deadlines.</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Career Roadmaps -->
+
+        <section class="page-section" id="roadmaps">
+
+            <div class="section-introduction">
+                <div>
+                    <span class="section-tag">CHOOSE YOUR DIRECTION</span>
+                    <h2>Explore Career Roadmaps</h2>
+                    <p>
+                        Select a career path and follow a structured roadmap from
+                        beginner concepts to job-ready skills.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="roadmap-grid" id="roadmapGrid"></div>
+
+
+            <div class="roadmap-detail" id="roadmapDetail">
+
+                <div class="roadmap-detail-header">
+                    <div>
+                        <span class="section-tag">SELECTED ROADMAP</span>
+                        <h2 id="roadmapTitle">Frontend Development</h2>
+                        <p id="roadmapDescription"></p>
+                    </div>
+
+                    <div class="roadmap-percentage">
+                        <strong id="roadmapPercentage">0%</strong>
+                        <span>Completed</span>
+                    </div>
+                </div>
+
+                <div class="roadmap-progress-bar">
+                    <span id="roadmapProgressBar"></span>
+                </div>
+
+                <div class="roadmap-steps" id="roadmapSteps"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Study Planner -->
+
+        <section class="page-section" id="planner">
+
+            <div class="section-introduction">
+                <div>
+                    <span class="section-tag">PLAN WITH PURPOSE</span>
+                    <h2>Placement Preparation Planner</h2>
+                    <p>
+                        Organise your daily learning tasks and build a consistent
+                        preparation routine.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="openTaskModal">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Task
+                </button>
+            </div>
+
+
+            <div class="planner-summary">
+
+                <article>
+                    <span>Total Tasks</span>
+                    <strong id="totalPlannerTasks">0</strong>
+                </article>
+
+                <article>
+                    <span>Completed</span>
+                    <strong id="completedPlannerTasks">0</strong>
+                </article>
+
+                <article>
+                    <span>Pending</span>
+                    <strong id="pendingPlannerTasks">0</strong>
+                </article>
+
+                <article>
+                    <span>Completion Rate</span>
+                    <strong id="plannerCompletionRate">0%</strong>
+                </article>
+
+            </div>
+
+
+            <div class="planner-controls">
+
+                <div class="search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="taskSearch" placeholder="Search tasks...">
+                </div>
+
+                <select id="taskFilter">
+                    <option value="all">All tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                    <option value="high">High priority</option>
+                </select>
+
+            </div>
+
+
+            <div class="planner-task-list" id="plannerTaskList"></div>
+
+            <div class="large-empty-state" id="plannerEmptyState">
+                <div>
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <h3>Your planner is waiting</h3>
+                <p>Add your first placement preparation task.</p>
+
+                <button class="primary-button" onclick="showTaskModal()">
+                    Add Task
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- Skill Gap Analyzer -->
+
+        <section class="page-section" id="skills">
+
+            <div class="section-introduction">
+                <div>
+                    <span class="section-tag">SKILL INTELLIGENCE</span>
+                    <h2>Skill Gap Analyzer</h2>
+                    <p>
+                        Choose a target career and select your current skills to
+                        discover what you should learn next.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="skill-analyzer-layout">
+
+                <article class="form-card">
+
+                    <div class="form-card-heading">
+                        <span>01</span>
+
+                        <div>
+                            <h3>Select Target Career</h3>
+                            <p>What role are you preparing for?</p>
+                        </div>
+                    </div>
+
+                    <div class="career-selector" id="careerSelector"></div>
+
+
+                    <div class="form-card-heading second-heading">
+                        <span>02</span>
+
+                        <div>
+                            <h3>Select Your Current Skills</h3>
+                            <p>Choose every skill you already understand.</p>
+                        </div>
+                    </div>
+
+                    <div class="current-skills" id="currentSkills"></div>
+
+                    <button class="primary-button full-button" id="analyseSkillsButton">
+                        Analyse My Skills
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+
+                </article>
+
+
+                <article class="skill-result-card">
+
+                    <div class="skill-result-placeholder" id="skillResultPlaceholder">
+                        <div>
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+
+                        <h3>Your analysis will appear here</h3>
+                        <p>
+                            Select a career and your current skills, then run the
+                            analysis.
+                        </p>
+                    </div>
+
+
+                    <div class="skill-result-content hidden" id="skillResultContent">
+
+                        <div class="skill-score-circle" id="skillScoreCircle">
+                            <div>
+                                <strong id="skillScoreValue">0%</strong>
+                                <span>Skill Match</span>
+                            </div>
+                        </div>
+
+                        <h3 id="skillResultTitle">Your Skill Analysis</h3>
+
+                        <p id="skillResultMessage"></p>
+
+
+                        <div class="skill-result-group">
+                            <h4>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Skills You Have
+                            </h4>
+
+                            <div class="result-skill-tags" id="matchedSkills"></div>
+                        </div>
+
+
+                        <div class="skill-result-group">
+                            <h4>
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                Skills To Learn Next
+                            </h4>
+
+                            <div class="result-skill-tags missing" id="missingSkills"></div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Resume Checklist -->
+
+        <section class="page-section" id="resume">
+
+            <div class="section-introduction">
+                <div>
+                    <span class="section-tag">RESUME READINESS</span>
+                    <h2>Resume Checklist</h2>
+                    <p>
+                        Complete this checklist to estimate whether your resume is
+                        ready for internship and placement applications.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="resume-layout">
+
+                <article class="resume-score-card">
+
+                    <div class="resume-score-ring" id="resumeScoreRing">
+                        <div>
+                            <strong id="resumeScoreValue">0%</strong>
+                            <span>Resume Score</span>
+                        </div>
+                    </div>
+
+                    <h3 id="resumeScoreHeading">Start your resume review</h3>
+
+                    <p id="resumeScoreMessage">
+                        Check each completed item to calculate your resume readiness.
+                    </p>
+
+                    <div class="resume-status">
+                        <span>Checklist progress</span>
+                        <strong id="resumeChecklistCount">0 / 10</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="resume-checklist-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-tag">10 ESSENTIAL CHECKS</span>
+                            <h3>Professional Resume Checklist</h3>
+                        </div>
+
+                        <button class="text-button" id="resetResume">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="resume-checklist" id="resumeChecklist"></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Internship Tracker -->
+
+        <section class="page-section" id="internships">
+
+            <div class="section-introduction">
+                <div>
+                    <span class="section-tag">APPLICATION PIPELINE</span>
+                    <h2>Internship Tracker</h2>
+                    <p>
+                        Track every internship application from saved opportunity
+                        to final result.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="openInternshipModal">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Application
+                </button>
+            </div>
+
+
+            <div class="internship-summary">
+
+                <article>
+                    <div class="summary-icon saved-icon">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </div>
+
+                    <div>
+                        <span>Saved</span>
+                        <strong id="savedApplicationCount">0</strong>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="summary-icon applied-icon">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+
+                    <div>
+                        <span>Applied</span>
+                        <strong id="appliedApplicationCount">0</strong>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="summary-icon interview-icon">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+
+                    <div>
+                        <span>Interview</span>
+                        <strong id="interviewApplicationCount">0</strong>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="summary-icon selected-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Selected</span>
+                        <strong id="selectedApplicationCount">0</strong>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <div class="kanban-board" id="kanbanBoard">
+
+                <div class="kanban-column" data-status="saved">
+                    <div class="kanban-heading">
+                        <div>
+                            <span class="kanban-dot saved-dot"></span>
+                            <h3>Saved</h3>
+                        </div>
+
+                        <strong id="savedColumnCount">0</strong>
+                    </div>
+
+                    <div class="kanban-list" id="savedList"></div>
+                </div>
+
+
+                <div class="kanban-column" data-status="applied">
+                    <div class="kanban-heading">
+                        <div>
+                            <span class="kanban-dot applied-dot"></span>
+                            <h3>Applied</h3>
+                        </div>
+
+                        <strong id="appliedColumnCount">0</strong>
+                    </div>
+
+                    <div class="kanban-list" id="appliedList"></div>
+                </div>
+
+
+                <div class="kanban-column" data-status="interview">
+                    <div class="kanban-heading">
+                        <div>
+                            <span class="kanban-dot interview-dot"></span>
+                            <h3>Interview</h3>
+                        </div>
+
+                        <strong id="interviewColumnCount">0</strong>
+                    </div>
+
+                    <div class="kanban-list" id="interviewList"></div>
+                </div>
+
+
+                <div class="kanban-column" data-status="selected">
+                    <div class="kanban-heading">
+                        <div>
+                            <span class="kanban-dot selected-dot"></span>
+                            <h3>Selected</h3>
+                        </div>
+
+                        <strong id="selectedColumnCount">0</strong>
+                    </div>
+
+                    <div class="kanban-list" id="selectedList"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Resources -->
+
+        <section class="page-section" id="resources">
+
+            <div class="section-introduction">
+                <div>
+                    <span class="section-tag">LEARNING LIBRARY</span>
+                    <h2>Career Resources</h2>
+                    <p>
+                        Explore curated categories for coding, interviews, resumes
+                        and career development.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="resource-filter">
+                <button class="resource-filter-button active" data-resource="all">
+                    All
+                </button>
+
+                <button class="resource-filter-button" data-resource="coding">
+                    Coding
+                </button>
+
+                <button class="resource-filter-button" data-resource="interview">
+                    Interview
+                </button>
+
+                <button class="resource-filter-button" data-resource="resume">
+                    Resume
+                </button>
+
+                <button class="resource-filter-button" data-resource="career">
+                    Career
+                </button>
+            </div>
+
+
+            <div class="resource-grid" id="resourceGrid"></div>
+
+        </section>
+
+
+        <!-- Achievements -->
+
+        <section class="page-section" id="achievements">
+
+            <div class="section-introduction">
+                <div>
+                    <span class="section-tag">MILESTONES</span>
+                    <h2>Your Achievements</h2>
+                    <p>
+                        Earn badges by completing meaningful career preparation
+                        activities.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="achievement-hero">
+
+                <div>
+                    <span>YOUR BADGE COLLECTION</span>
+                    <h2>
+                        <strong id="achievementBadgeCount">0</strong>
+                        of 6 badges unlocked
+                    </h2>
+
+                    <p>
+                        Every badge represents an important step in your career
+                        preparation journey.
+                    </p>
+                </div>
+
+                <div class="achievement-trophy">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+            </div>
+
+
+            <div class="badge-grid" id="badgeGrid"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Add Task Modal -->
+
+    <div class="modal" id="taskModal">
+
+        <div class="modal-panel">
+
+            <div class="modal-header">
+                <div>
+                    <span class="section-tag">NEW PLAN</span>
+                    <h2>Add Study Task</h2>
+                </div>
+
+                <button class="modal-close" data-close="taskModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+
+            <form id="taskForm">
+
+                <div class="form-group">
+                    <label for="taskTitle">Task title</label>
+
+                    <input type="text" id="taskTitle"
+                        placeholder="Example: Practice Python functions" required>
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="taskCategory">Category</label>
+
+                        <select id="taskCategory">
+                            <option value="Coding">Coding</option>
+                            <option value="Aptitude">Aptitude</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Resume">Resume</option>
+                            <option value="Project">Project</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+
+                        <select id="taskPriority">
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="taskDate">Date</label>
+
+                        <input type="date" id="taskDate" required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="taskDuration">Duration</label>
+
+                        <input type="text" id="taskDuration"
+                            placeholder="Example: 45 minutes" required>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="primary-button full-button">
+                    Save Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Add Internship Modal -->
+
+    <div class="modal" id="internshipModal">
+
+        <div class="modal-panel">
+
+            <div class="modal-header">
+                <div>
+                    <span class="section-tag">NEW APPLICATION</span>
+                    <h2>Add Internship</h2>
+                </div>
+
+                <button class="modal-close" data-close="internshipModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+
+            <form id="internshipForm">
+
+                <div class="form-group">
+                    <label for="companyName">Company</label>
+
+                    <input type="text" id="companyName"
+                        placeholder="Example: TechNova" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="internshipRole">Role</label>
+
+                    <input type="text" id="internshipRole"
+                        placeholder="Example: Frontend Developer Intern" required>
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="internshipStatus">Status</label>
+
+                        <select id="internshipStatus">
+                            <option value="saved">Saved</option>
+                            <option value="applied">Applied</option>
+                            <option value="interview">Interview</option>
+                            <option value="selected">Selected</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="internshipDeadline">Deadline</label>
+
+                        <input type="date" id="internshipDeadline" required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="internshipMode">Work mode</label>
+
+                        <select id="internshipMode">
+                            <option value="Remote">Remote</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="On-site">On-site</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="internshipStipend">Stipend</label>
+
+                        <input type="text" id="internshipStipend"
+                            placeholder="Example: ₹15,000/month">
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="primary-button full-button">
+                    Save Application
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+
+    <div class="toast" id="toast">
+        <div>
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <span id="toastMessage">Saved successfully</span>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
