@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="CareerPilot Student Career Navigator project documentation">
+
+    <title>CareerPilot | Project Documentation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: 44px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 17px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 30px auto;
+        }
+
+        .documentation-nav {
+            background: white;
+            padding: 18px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .documentation-nav a {
+            background: #f1efff;
+            color: #4f46e5;
+            padding: 9px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .documentation-nav a:hover {
+            background: #4f46e5;
+            color: white;
+        }
+
+        section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: #4f46e5;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        h3 {
+            margin-top: 18px;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 13px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #4f46e5;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #fafaff;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.14);
+        }
+
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+            background: #f7f7fb;
+            border-bottom: 1px solid #ececf4;
+        }
+
+        .card.mobile {
+            max-width: 390px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .card.mobile img {
+            height: 560px;
+            object-fit: contain;
+            object-position: center;
+            background: #f7f7fb;
+        }
+
+        .card-content {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            margin: 0 0 7px;
+            font-size: 20px;
+        }
+
+        .card-content p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .mobile-row {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #3730a3;
+            transform: translateY(-2px);
+        }
+
+        .back-section {
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: #666;
+        }
+
+        @media (max-width: 850px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-row {
+                grid-column: auto;
+            }
+
+            .card.mobile {
+                max-width: 420px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 38px 16px;
+            }
+
+            header h1 {
+                font-size: 34px;
+            }
+
+            header p {
+                font-size: 15px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .documentation-nav {
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            .documentation-nav a {
+                white-space: nowrap;
+            }
+
+            .card img {
+                height: 220px;
+            }
+
+            .card.mobile img {
+                height: 500px;
+            }
+
+            .links {
+                flex-direction: column;
+            }
+
+            .button {
+                text-align: center;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .card.mobile img {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CareerPilot</h1>
+        <p>Student Career Navigator — Project Documentation</p>
+    </header>
+
+    <div class="container">
+
+        <nav class="documentation-nav">
+            <a href="#overview">Overview</a>
+            <a href="#description">Description</a>
+            <a href="#technology">Technology</a>
+            <a href="#team">Team</a>
+            <a href="#contribution">Contribution</a>
+            <a href="#challenges">Challenges</a>
+            <a href="#learning">Learning</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#links">Project Links</a>
+        </nav>
+
+        <section id="overview">
+            <h2>1. Project Overview</h2>
+
+            <p>
+                <strong>Project Title:</strong>
+                CareerPilot — Student Career Navigator
+            </p>
+
+            <p>
+                <strong>Website Category:</strong>
+                Education / Career Guidance / Student Productivity
+            </p>
+
+            <h3>Problem Statement</h3>
+
+            <p>
+                Students often use different platforms, spreadsheets and notebooks
+                to manage placement preparation, resume improvement, career roadmaps
+                and internship applications. This can create confusion, missed
+                deadlines and difficulty in understanding what to learn next.
+                CareerPilot solves this problem by bringing important
+                career-preparation tools into one organised and interactive website.
+            </p>
+
+            <h3>Why We Chose This Project</h3>
+
+            <p>
+                We selected CareerPilot because career preparation is a real
+                challenge faced by college students. The project also gives us an
+                opportunity to demonstrate responsive design, modern UI/UX,
+                JavaScript functionality, localStorage, forms, progress tracking
+                and interactive dashboards without using frameworks.
+            </p>
+        </section>
+
+        <section id="description">
+            <h2>2. Project Description</h2>
+
+            <p>
+                CareerPilot is a frontend web application created to help students
+                organise their placement and internship preparation in one place.
+                The main purpose of the website is to guide users in deciding what
+                they should learn next and how they can track their career progress.
+                It includes career roadmaps, a study planner, skill-gap analysis,
+                a resume checklist, internship tracking, learning resources,
+                quizzes, achievement badges and a focus timer.
+            </p>
+
+            <p>
+                The target users are college students, final-year students,
+                fresh graduates and beginners preparing for internships or campus
+                placements. JavaScript is used to provide interactive functionality,
+                calculate progress, validate forms, render questions dynamically
+                and save user data in browser localStorage.
+            </p>
+
+            <p>
+                Future improvements may include user authentication, cloud storage,
+                live internship APIs, AI-based career recommendations, resume-file
+                analysis, mentor support, notifications and downloadable progress
+                reports.
+            </p>
+        </section>
+
+        <section id="technology">
+            <h2>3. Technology Stack</h2>
+
+            <ul>
+                <li>
+                    <strong>HTML5:</strong>
+                    Used for the structure and content of the website.
+                </li>
+
+                <li>
+                    <strong>CSS3:</strong>
+                    Used for styling, layout, responsiveness and visual effects.
+                </li>
+
+                <li>
+                    <strong>JavaScript:</strong>
+                    Used for DOM manipulation, event handling, form validation,
+                    quizzes and localStorage.
+                </li>
+            </ul>
+
+            <h3>External Resources Used</h3>
+
+            <ul>
+                <li>System fonts</li>
+                <li>Emoji and text-based icons</li>
+                <li>Project screenshots created from the actual website</li>
+                <li>GitHub for version control and repository hosting</li>
+                <li>Vercel for live deployment</li>
+            </ul>
+        </section>
+
+        <section id="team">
+            <h2>4. Team Information</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Roll Number</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>VEERANKI SATWIKA</td>
+                            <td>1SP23CS117</td>
+                            <td>Computer Science and Engineering</td>
+                            <td>4th Year</td>
+                        </tr>
+
+                        <tr>
+                            <td>THEERTHANA NS</td>
+                            <td>1SP23CS108</td>
+                            <td>Computer Science and Engineering</td>
+                            <td>4th Year</td>
+                        </tr>
+
+                        <tr>
+                            <td>VANDANA S</td>
+                            <td>1SP23CS114</td>
+                            <td>Computer Science and Engineering</td>
+                            <td>4th Year</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="contribution">
+            <h2>5. Team Contribution</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Team Member</th>
+                            <th>Contribution</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>VEERANKI SATWIKA</td>
+                            <td>
+                                Project Planning, JavaScript Functionality
+                                and Documentation
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>THEERTHANA NS</td>
+                            <td>
+                                HTML Structure and Page Content
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>VANDANA S</td>
+                            <td>
+                                CSS Styling and Responsive Design
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2>6. Challenges Faced</h2>
+
+            <ul>
+                <li>
+                    Managing multiple interactive modules inside one dashboard.
+                </li>
+
+                <li>
+                    Creating a responsive layout for desktop, tablet and mobile devices.
+                </li>
+
+                <li>
+                    Saving user data without using a backend or database.
+                </li>
+
+                <li>
+                    Maintaining consistent styling across different sections and pages.
+                </li>
+
+                <li>
+                    Testing JavaScript features and fixing errors during development.
+                </li>
+            </ul>
+
+            <h3>How We Solved Them</h3>
+
+            <p>
+                We divided the project into smaller sections, used reusable CSS
+                classes, organised the JavaScript code carefully and stored user
+                progress using localStorage. We also tested each feature separately
+                and used media queries to improve mobile responsiveness.
+            </p>
+
+            <h3>Lessons Learned</h3>
+
+            <p>
+                We learned the importance of project planning, clean folder structure,
+                teamwork, responsive testing, reusable code and debugging.
+            </p>
+        </section>
+
+        <section id="learning">
+            <h2>7. Learning Outcomes</h2>
+
+            <ul>
+                <li>Responsive Web Design</li>
+                <li>CSS Grid and Flexbox</li>
+                <li>DOM Manipulation</li>
+                <li>Event Handling</li>
+                <li>Form Validation</li>
+                <li>Browser LocalStorage</li>
+                <li>Dynamic Content Rendering</li>
+                <li>JavaScript Arrays and Objects</li>
+                <li>Git and GitHub</li>
+                <li>Deployment using Vercel</li>
+                <li>UI/UX Design Principles</li>
+                <li>Team Collaboration and Testing</li>
+            </ul>
+        </section>
+
+        <section id="feedback">
+            <h2>8. Feedback on Frontend Web Development Training</h2>
+
+            <p>
+                The Frontend Web Development Training was a valuable and practical
+                learning experience. The part we liked most was the opportunity to
+                apply HTML, CSS and JavaScript concepts in a complete project instead
+                of learning each topic separately. The training improved our
+                understanding of responsive layouts, DOM manipulation, event handling,
+                form validation and browser localStorage. It also helped us understand
+                how proper folder structure, readable code and testing influence
+                project quality.
+            </p>
+
+            <p>
+                Building and deploying CareerPilot increased our confidence in
+                developing real frontend applications. A useful improvement would be
+                to include more live debugging sessions and additional examples of
+                responsive dashboard design. Overall, the training was well organised,
+                beginner-friendly and useful for improving both technical skills and
+                project-presentation confidence.
+            </p>
+        </section>
+
+        <section id="screenshots">
+            <h2>9. Project Screenshots</h2>
+
+            <div class="gallery">
+
+                <article class="card">
+                    <img src="home.png"
+                         alt="CareerPilot home page displayed on a laptop"
+                         loading="lazy">
+
+                    <div class="card-content">
+                        <h3>Home Page — Desktop View</h3>
+
+                        <p>
+                            The main CareerPilot dashboard showing career progress,
+                            statistics, navigation and student preparation tools.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="dashboard.png"
+                         alt="CareerPilot resume checklist dashboard displayed on a laptop"
+                         loading="lazy">
+
+                    <div class="card-content">
+                        <h3>Dashboard — Desktop View</h3>
+
+                        <p>
+                            The interactive resume checklist used to monitor profile
+                            readiness and completed career-preparation tasks.
+                        </p>
+                    </div>
+                </article>
+
+                <div class="mobile-row">
+                    <article class="card mobile">
+                        <img src="mobile.jpeg"
+                             alt="CareerPilot responsive mobile view"
+                             loading="lazy">
+
+                        <div class="card-content">
+                            <h3>Mobile View</h3>
+
+                            <p>
+                                The responsive learning-resources interface optimised
+                                for mobile devices and smaller screens.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="links">
+            <h2>10. GitHub & Deployment Links</h2>
+
+            <div class="links">
+
+                <a class="button"
+                   href="https://github.com/satwikav87/careerpilot-"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Open GitHub Repository
+                </a>
+
+                <a class="button"
+                   href="https://careerpilot-tawny-seven.vercel.app/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Open Live Vercel Website
+                </a>
+
+            </div>
+        </section>
+
+        <section class="back-section">
+            <a class="button" href="index.html">
+                ← Back to CareerPilot
+            </a>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>
+            © 2026 CareerPilot — Student Career Navigator
+        </p>
+
+        <p>
+            Frontend Web Development Project
+        </p>
+    </footer>
+
+</body>
+
+</html>
